@@ -1,5 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: rustdesk-server
+Upstream-Name: flashdesk-server
+Comment: FlashDesk Server is a fork of rustdesk-server.
 Files: *
 Copyright: Copyright 2022 open-trade <info@rustdesk.com>
 License: AGPL-3.0

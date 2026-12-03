@@ -1,3 +1,9 @@
+flashdesk-server (1.1.16-1) unstable; urgency=medium
+
+  * Rebrand as FlashDesk Server, based on rustdesk-server 1.1.16.
+
+ -- 夏仕嵩 <2582547412@qq.com>  Thu, 03 Dec 2026 11:30:00 +0800
+
 rustdesk-server (1.1.16) UNRELEASED; urgency=medium
 
   * Fix i32 overflow: peers offline 24.9–49.7 days wrongly reported online #676

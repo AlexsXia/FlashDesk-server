@@ -1,7 +1,7 @@
 version: '3'
 
 networks:
-  rustdesk-net:
+  flashdesk-net:
     external: false
 
 services:
@@ -12,12 +12,12 @@ services:
       - 21116:21116
       - 21116:21116/udp
       - 21118:21118
-    image: rustdesk/rustdesk-server:latest
-    command: hbbs -r rustdesk.example.com:21117
+    image: flashdesk-server:latest
+    command: hbbs -r flashdesk.example.com:21117
     volumes:
       - ./data:/root
     networks:
-      - rustdesk-net
+      - flashdesk-net
     depends_on:
       - hbbr
     restart: unless-stopped
@@ -27,10 +27,23 @@ services:
     ports:
       - 21117:21117
       - 21119:21119
-    image: rustdesk/rustdesk-server:latest
+    image: flashdesk-server:latest
     command: hbbr
     volumes:
       - ./data:/root
     networks:
-      - rustdesk-net
+      - flashdesk-net
+    restart: unless-stopped
+
+  account-api:
+    build: ./account-server
+    image: flashdesk-account-api:latest
+    container_name: flashdesk-account-api
+    ports:
+      - 21114:21114
+    volumes:
+      - ./account-data:/data
+    environment:
+      ACCOUNT_BIND: 0.0.0.0:21114
+      ACCOUNT_DB: /data/account.db
     restart: unless-stopped

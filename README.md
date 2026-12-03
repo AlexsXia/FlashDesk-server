@@ -1,35 +1,47 @@
-# RustDesk Server Program
+# FlashDesk Server
 
-[![build](https://github.com/rustdesk/rustdesk-server/actions/workflows/build.yaml/badge.svg)](https://github.com/rustdesk/rustdesk-server/actions/workflows/build.yaml)
+FlashDesk 的自托管服务端，基于 [RustDesk Server](https://github.com/rustdesk/rustdesk-server)（AGPL-3.0）。
 
-[**Download**](https://github.com/rustdesk/rustdesk-server/releases)
+## 组件
 
-[**Manual**](https://rustdesk.com/docs/en/self-host/)
+| 组件 | 说明 | 端口 |
+|---|---|---|
+| `hbbs` | ID / 打洞协调服务器 | 21115、21116（TCP/UDP）、21118 |
+| `hbbr` | 中继服务器 | 21117、21119 |
+| `flashdesk-utils` | 命令行工具（生成/校验密钥对、连接诊断） | — |
+| `account-api` | 账号服务（注册、登录、地址簿、按键映射） | 21114 |
 
-[**FAQ**](https://github.com/rustdesk/rustdesk/wiki/FAQ)
-
-[**How to migrate OSS to Pro**](https://rustdesk.com/docs/en/self-host/rustdesk-server-pro/installscript/#convert-from-open-source)
-
-Self-host your own RustDesk server, it is free and open source.
-
-## How to build manually
+## 编译
 
 ```bash
 cargo build --release
 ```
 
-Three executables will be generated in target/release.
+`target/release` 下生成 `hbbs`、`hbbr`、`flashdesk-utils`。
 
-- hbbs - RustDesk ID/Rendezvous server
-- hbbr - RustDesk relay server
-- rustdesk-utils - RustDesk CLI utilities
+账号服务是 `account-server/` 下的独立 crate（axum 0.8 + rusqlite，有自己的 `Cargo.lock`）：
 
-You can find updated binaries on the [Releases](https://github.com/rustdesk/rustdesk-server/releases) page.
+```bash
+cd account-server && cargo build --release
+```
 
-If you want extra features, [RustDesk Server Pro](https://rustdesk.com/pricing.html) might suit you better.
+## 部署
 
-If you want to develop your own server, [rustdesk-server-demo](https://github.com/rustdesk/rustdesk-server-demo) might be a better and simpler start for you than this repo.
+`docker-compose.yml` 同时定义了 hbbs、hbbr 和账号服务。两个镜像都从源码构建：
 
-## Installation
+```bash
+docker build -f docker/Dockerfile.source -t flashdesk-server:latest .
+docker build -t flashdesk-account-api:latest ./account-server
+docker compose up -d
+```
 
-Please follow this [doc](https://rustdesk.com/docs/en/self-host/rustdesk-server-oss/)
+`docker/Dockerfile.source` 在 `rust:1-bookworm` 中编译 hbbs、hbbr、`flashdesk-utils`，运行镜像为 `debian:bookworm-slim`；账号服务镜像由 `account-server/Dockerfile` 构建。
+
+## 客户端默认服务器
+
+- API：`https://flashdesk.xiashisong.cn`
+- rendezvous / relay：`flashdesk.xiashisong.cn`
+
+## License
+
+AGPL-3.0。`LICENSE` 与 `debian/copyright` 保留上游 RustDesk 版权声明。

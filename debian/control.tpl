@@ -1,27 +1,27 @@
-Source: rustdesk-server
+Source: flashdesk-server
 Section: net
 Priority: optional
-Maintainer: open-trade <info@rustdesk.com>
+Maintainer: 夏仕嵩 <2582547412@qq.com>
 Build-Depends: debhelper (>= 10), pkg-config
 Standards-Version: 4.5.0
-Homepage: https://rustdesk.com/
+Homepage: https://github.com/rustdesk/rustdesk-server
 
-Package: rustdesk-server-hbbs
+Package: flashdesk-server-hbbs
 Architecture: {{ ARCH }}
 Depends: systemd ${misc:Depends}
-Description: RustDesk server
- Self-host your own RustDesk server, it is free and open source.
+Description: FlashDesk server
+ Self-host your own FlashDesk server, it is free and open source.
 
-Package: rustdesk-server-hbbr
+Package: flashdesk-server-hbbr
 Architecture: {{ ARCH }}
 Depends: systemd ${misc:Depends}
-Description: RustDesk server
- Self-host your own RustDesk server, it is free and open source.
- This package contains the RustDesk relay server.
+Description: FlashDesk server
+ Self-host your own FlashDesk server, it is free and open source.
+ This package contains the FlashDesk relay server.
 
-Package: rustdesk-server-utils
+Package: flashdesk-server-utils
 Architecture: {{ ARCH }}
 Depends: ${misc:Depends}
-Description: RustDesk server
- Self-host your own RustDesk server, it is free and open source.
- This package contains the rustdesk-utils binary.
+Description: FlashDesk server
+ Self-host your own FlashDesk server, it is free and open source.
+ This package contains the flashdesk-utils binary.
